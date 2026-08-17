@@ -23,6 +23,7 @@ import HistoryPage from "./pages/HistoryPage";
 import MyListPage from "./pages/MyListPage";
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
+import AbandonedNotice from './components/AbandonedNotice';
 
 const pageVariants = {
   initial: { opacity: 0, y: 20 },
@@ -36,6 +37,7 @@ const AppContent = () => {
 
   return (
     <AuthProvider>
+      <AbandonedNotice />
       <ScrollToTop />
       <div className={`${isSidebarOpen ? "active" : ""}`}>
         <Header />

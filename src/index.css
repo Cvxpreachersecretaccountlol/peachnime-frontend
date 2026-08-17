@@ -29,6 +29,115 @@ body {
   background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
   min-height: 100vh;
 }
+
+.abandoned-notice {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.abandoned-notice__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 6, 15, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.abandoned-notice__panel {
+  position: relative;
+  width: min(100%, 31rem);
+  padding: 2.5rem;
+  color: #f8f9ff;
+  background: #12162a;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.abandoned-notice__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: #aeb5d4;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.abandoned-notice__close:hover,
+.abandoned-notice__close:focus-visible {
+  color: #f8f9ff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.abandoned-notice__eyebrow {
+  margin-bottom: 0.75rem;
+  color: #aab5ff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.abandoned-notice__panel h1 {
+  margin-bottom: 0.9rem;
+  color: #ffffff;
+  font-size: clamp(1.7rem, 5vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.abandoned-notice__copy {
+  max-width: 25rem;
+  margin: 0 auto 1.5rem;
+  color: #c2c7dc;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.abandoned-notice__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  color: #10142a;
+  background: #aab5ff;
+  border-radius: 0.7rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.abandoned-notice__link:hover,
+.abandoned-notice__link:focus-visible {
+  background: #c2caff;
+  transform: translateY(-2px);
+}
+
+.abandoned-notice__url {
+  margin-top: 0.9rem;
+  color: #7f87aa;
+  font-family: monospace;
+  font-size: 0.75rem;
+}
+
+@media screen and (max-width: 479px) {
+  .abandoned-notice__panel {
+    padding: 2.25rem 1.5rem 1.75rem;
+  }
+}
 .active {
   position: fixed;
   width: 100%;
