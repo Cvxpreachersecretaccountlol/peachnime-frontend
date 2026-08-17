@@ -7,6 +7,7 @@ import "./index.css";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { ThemeProvider } from "./context/ThemeContext.jsx";
+import { Analytics } from "@vercel/analytics/react";
 
 const queryCLient = new QueryClient();
 
@@ -29,6 +30,7 @@ createRoot(document.getElementById("root")).render(
         <BrowserRouter>
           <App />
         </BrowserRouter>
+        <Analytics />
       </StrictMode>
     </ThemeProvider>
   </QueryClientProvider>
